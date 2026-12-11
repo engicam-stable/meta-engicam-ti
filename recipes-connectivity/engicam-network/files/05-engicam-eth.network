@@ -1,0 +1,7 @@
+[Match]
+Name=eth0 eth1
+KernelCommandLine=!root=/dev/nfs
+
+[Network]
+DHCP=ipv4
+LinkLocalAddressing=no
