@@ -4,6 +4,9 @@ Subject: [PATCH] board: ti: am62x: environment on the boot MMC device
 Store the environment on the SD card when one is present, otherwise
 on the eMMC, matching the device selected by the boot command.
 
+Keep the fdtfile stored in the environment instead of overwriting it
+with CONFIG_DEFAULT_FDT_FILE at every boot.
+
 Upstream-Status: Inappropriate [board specific]
 ---
 --- a/board/ti/am62x/evm.c
@@ -35,3 +38,13 @@ Upstream-Status: Inappropriate [board specific]
  #if CONFIG_IS_ENABLED(SPLASH_SCREEN)
  static struct splash_location default_splash_locations[] = {
  	{
+@@ -132,7 +145,8 @@ int board_late_init(void)
+ 		setup_serial_am6();
+ 	}
+ 
+-	ti_set_fdt_env(NULL, NULL);
++	if (!env_get("fdtfile"))
++		ti_set_fdt_env(NULL, NULL);
+ 	return 0;
+ }
+ #endif
